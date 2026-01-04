@@ -1,10 +1,11 @@
 import { useState } from "react";
-import { useTaskStore } from "./useTaskStore";
+import { taskStore } from "./task.storeDIY";
+
 
 export const App = () => {
   const [input, setInput] = useState("");
-  const tasks = useTaskStore((state) => state.tasks);
-  const addTask = useTaskStore((state) => state.addTask);
+  const tasks = taskStore.use((state) => state.tasks);
+  const addTask = taskStore.use((state) => state.addTask);
 
   const handleAdd = () => {
     if (input.trim()) {
